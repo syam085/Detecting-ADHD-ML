@@ -73,7 +73,7 @@ Full output: [`results/results.txt`](results/results.txt). The original course n
 Detecting-ADHD-ML/
 ├── README.md
 ├── Detecting_ADHD_ML.ipynb  # the analysis step by step, with section titles (Colab/Jupyter)
-├── knn_leakage_audit.py     # the same analysis as one command-line script
+├── detecting_adhd_ml.py     # the same analysis as one command-line script
 ├── requirements.txt
 ├── LICENSE                # MIT (code only, not the data)
 ├── .gitignore             # blocks data files from being committed
@@ -92,9 +92,9 @@ Detecting-ADHD-ML/
 ```bash
 pip install -r requirements.txt
 # put patient_info.csv in data/ (see data/README.md), then:
-python knn_leakage_audit.py --data data/patient_info.csv --out results
+python detecting_adhd_ml.py --data data/patient_info.csv --out results
 ```
-Or open `Detecting_ADHD_ML.ipynb` and run all cells (same analysis, same numbers). Either way it runs in a few minutes on a laptop and rewrites the three figures and `results.txt`. In Google Colab, upload the script and the CSV, then run `!python knn_leakage_audit.py --data /content/patient_info.csv --out results`.
+Or open `Detecting_ADHD_ML.ipynb` and run all cells (same analysis, same numbers). Either way it runs in a few minutes on a laptop and rewrites the three figures and `results.txt`. In Google Colab, upload the script and the CSV, then run `!python detecting_adhd_ml.py --data /content/patient_info.csv --out results`.
 
 ## References
 
