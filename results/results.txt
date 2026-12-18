@@ -1,0 +1,28 @@
+KNN on HYPERAKTIV patient_info.csv - leakage-fixed version
+Participants: 103  (ADHD = 51, controls = 52)
+Main features (7): SEX, AGE, CT, MDQ_POS, MADRS, HADS_A, HADS_D
+Comorbidity set adds: BIPOLAR, UNIPOLAR, ANXIETY, SUBSTANCE, OTHER
+Dropped: ADD, WURS, ASRS, MED_Stimulants, MED, ID, filter_$, ACC, HRV, CPT_II, ACC_TIME, HRV_TIME, ACC_DAYS, HRV_HOURS, MED_Antidepr, MED_Moodstab, MED_Antipsych, MED_Anxiety_Benzo, MED_Sleep, MED_Analgesics_Opioids
+Pipeline: median imputation -> standard scaling -> KNN (all fitted inside each training fold)
+k chosen by GridSearchCV (k = 1..30, inner stratified 5-fold, balanced accuracy)
+Performance: nested CV, outer stratified 10-fold repeated 5 times
+
+Baseline (majority class)            accuracy 0.505 (sd 0.024)  balanced accuracy 0.500 (sd 0.000)
+KNN, main features                   accuracy 0.432 (sd 0.130)  balanced accuracy 0.433 (sd 0.128)
+KNN, + comorbidity diagnoses         accuracy 0.493 (sd 0.138)  balanced accuracy 0.490 (sd 0.140)
+Control: + ADD, WURS, ASRS (leaky)   accuracy 0.827 (sd 0.117)  balanced accuracy 0.828 (sd 0.115)
+
+Best inner-CV balanced accuracy when choosing k (selection-biased, not for reporting): 0.571
+Leaky control re-adds ADD, WURS, ASRS to show the pipeline detects signal when it exists.
+
+k picked across outer folds: k=1: 6, k=2: 3, k=14: 1, k=17: 1, k=18: 2, k=19: 3, k=20: 3, k=21: 8, k=22: 4, k=23: 3, k=24: 1, k=25: 2, k=26: 1, k=28: 3, k=29: 1, k=30: 8
+
+Out-of-fold classification report (10-fold, main features):
+              precision    recall  f1-score   support
+
+     Control       0.49      0.38      0.43        52
+        ADHD       0.48      0.59      0.53        51
+
+    accuracy                           0.49       103
+   macro avg       0.49      0.49      0.48       103
+weighted avg       0.49      0.49      0.48       103
